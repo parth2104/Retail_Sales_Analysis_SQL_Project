@@ -172,12 +172,12 @@ SELECT
 FROM 
 (    
 SELECT 
-    EXTRACT(YEAR FROM sale_date) as year,
-    EXTRACT(MONTH FROM sale_date) as month,
+    YEAR( sale_date) as year,
+    MONTH (sale_date) as month,
     AVG(total_sale) as avg_sale,
     RANK() OVER(PARTITION BY EXTRACT(YEAR FROM sale_date) ORDER BY AVG(total_sale) DESC) as rank
 FROM retail_sales
-GROUP BY 1, 2
+GROUP BY year, month
 ) as t1
 WHERE rank = 1
     
@@ -189,9 +189,9 @@ SELECT
     customer_id,
     SUM(total_sale) as total_sales
 FROM retail_sales
-GROUP BY 1
-ORDER BY 2 DESC
-LIMIT 5
+GROUP BY customer_id
+ORDER BY [total_sale] DESC
+
 
 -- Q.9 Write a SQL query to find the number of unique customers who purchased items from each category.
 
