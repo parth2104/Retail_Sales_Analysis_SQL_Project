@@ -82,9 +82,9 @@ FROM retail_sales
 WHERE 
     category = 'Clothing'
     AND 
-    TO_CHAR(sale_date, 'YYYY-MM') = '2022-11'
+    sale_date between '2022-11-01' and '2022-11-30'
     AND
-    quantity >= 4
+    quantity >= 3
 ```
 
 3. **Write a SQL query to calculate the total sales (total_sale) for each category.**:
@@ -94,7 +94,7 @@ SELECT
     SUM(total_sale) as net_sale,
     COUNT(*) as total_orders
 FROM retail_sales
-GROUP BY 1
+GROUP BY category
 ```
 
 4. **Write a SQL query to find the average age of customers who purchased items from the 'Beauty' category.**:
@@ -122,7 +122,7 @@ GROUP
     BY 
     category,
     gender
-ORDER BY 1
+ORDER BY category,gender
 ```
 
 7. **Write a SQL query to calculate the average sale for each month. Find out best selling month in each year**:
@@ -134,12 +134,12 @@ SELECT
 FROM 
 (    
 SELECT 
-    EXTRACT(YEAR FROM sale_date) as year,
-    EXTRACT(MONTH FROM sale_date) as month,
+    year(sale_date) [year],
+    month(sale_date) [month],
     AVG(total_sale) as avg_sale,
-    RANK() OVER(PARTITION BY EXTRACT(YEAR FROM sale_date) ORDER BY AVG(total_sale) DESC) as rank
+    RANK() OVER(PARTITION BY year(sale_date) ORDER BY AVG(total_sale) DESC) as rank
 FROM retail_sales
-GROUP BY 1, 2
+GROUP BY year,month
 ) as t1
 WHERE rank = 1
 ```
@@ -150,9 +150,9 @@ SELECT
     customer_id,
     SUM(total_sale) as total_sales
 FROM retail_sales
-GROUP BY 1
-ORDER BY 2 DESC
-LIMIT 5
+GROUP BY customer_id
+ORDER BY [total_sales] DESC
+L
 ```
 
 9. **Write a SQL query to find the number of unique customers who purchased items from each category.**:
